@@ -1,7 +1,6 @@
 import random
 
 tictacboard = {'top-l': ' ','top-m':' ','top-r':' ','cen-l':' ','cen-m':' ','cen-r':' ','bot-l': ' ','bot-m':' ','bot-r':' '}
-keys = ['top-l','top-m','top-r','cen-l','cen-m','cen-r','bot-l','bot-m','bot-r']
 
 def board(b):
 	print(b['top-l']+"|"+b['top-m']+"|"+b['top-r'])
@@ -22,28 +21,38 @@ def checkwin(boar):
 	
 
 def play():
+	win = False
 
-	#player's turn
-	
-	pos = input("which position you want it to be:")
-	
-	while pos not in keys:
-		pos = input("enter a valid position")
+	while not win:
 
-	if tictacboard[pos] != ' ':
-		print("the position is already filled")
-		board(tictacboard)
+		#player's turn
+		
 		pos = input("which position you want it to be:")
-	else:
-		tictacboard[pos] = 'o'
+		
+		while pos not in positions:
+			pos = input("enter a valid position")
+
+		if tictacboard[pos] != ' ':
+			print("the position is already filled")
+			board(tictacboard)
+			pos = input("which position you want it to be:")
+		else:
+			tictacboard[pos] = 'o'
+			board(tictacboard)
+
+		#computer's turn
+
+		print("computer's turn")
+		global r 
+		r = random.randint(0,6)
+		while tictacboard[positions[r]] in ['o','x']:
+			print("taken")
+			r = random.randint(0,6)
+
+		tictacboard[positions[r]] = 'x'
+		checkwin(tictacboard)
+
 		board(tictacboard)
-
-	#computer's turn
-
-	print("computer's turn")
-	r = random.randint(0,6)
-	tictacboard[keys[r]] = 'x'
-	board(tictacboard)
 
 
 play()
